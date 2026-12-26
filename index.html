@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/png" href="logo.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#0A3D26" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Zero to Z" />
     <title>Zero to Z Official — All Platforms</title>
     <meta name="google-site-verification" content="vPfHA2IJzPslWwQj_7ZUv2d4kCu7MSsYuXLiUYt5ewg" />
     <meta name="description" content="Zero to Z Official — Learn Something New Every Day. Daily useful Hindi videos: Car Hisaab, comment games, family learning and verified news. A Lado-Kanha Group Global brand, on 22 platforms." />
@@ -215,6 +222,27 @@
       .b-linkedin{background:#0A66C2}
       .b-discord{background:#5865F2}
       .b-google{background:#fff;border:1.5px solid var(--border);color:#4285F4}
+
+      /* ---------- Install app ---------- */
+      .install{
+        background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+        box-shadow:var(--shadow);padding:18px;margin-top:26px;
+      }
+      .install h2{margin:0 0 4px;font-size:1.2rem;font-weight:800;color:var(--green)}
+      @media (prefers-color-scheme: dark){ .install h2{color:var(--gold)} }
+      .install p{margin:6px 0;font-size:.95rem}
+      .install .cols{display:grid;gap:14px;margin-top:8px}
+      @media (min-width:640px){ .install .cols{grid-template-columns:1fr 1fr} }
+      .install .col h3{margin:0 0 2px;font-size:1rem;color:var(--green)}
+      @media (prefers-color-scheme: dark){ .install .col h3{color:var(--gold)} }
+      .install ol{margin:6px 0 2px;padding-left:22px;font-size:.95rem}
+      .install li{margin:4px 0}
+      #installBtn{
+        display:none;margin:8px 0 6px;padding:12px 24px;border:none;border-radius:999px;
+        background:var(--green);color:#fff;font-size:1rem;font-weight:700;cursor:pointer;min-height:2.75rem;
+      }
+      #installBtn:hover{background:var(--green-2)}
+      #installBtn.show{display:inline-block}
 
       /* ---------- Footer ---------- */
       footer{
@@ -429,6 +457,30 @@
           </div>
         </div>
       </section>
+
+      <section class="install" aria-labelledby="install-h">
+        <h2 id="install-h">Install the Zero to Z app</h2>
+        <p>Add Zero to Z Official to your home screen — one tap opens all 22 platforms. No app store needed, and it is completely free.</p>
+        <button id="installBtn" type="button">Install the app</button>
+        <div class="cols">
+          <div class="col">
+            <h3>Android (Chrome)</h3>
+            <ol>
+              <li>Tap the <b>&#8942;</b> menu at the top-right of the browser.</li>
+              <li>Tap <b>Install app</b> (or <b>Add to Home screen</b>).</li>
+              <li>Tap <b>Install</b> — the Zero to Z icon appears on your home screen.</li>
+            </ol>
+          </div>
+          <div class="col">
+            <h3>iPhone (Safari)</h3>
+            <ol>
+              <li>Tap the <b>Share</b> button in Safari.</li>
+              <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
+              <li>Tap <b>Add</b> — the Zero to Z icon appears on your home screen.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
     </div>
 
     <footer>
@@ -457,6 +509,38 @@
             s.classList.toggle('hidden', !visible);
           });
           noresult.style.display = anyVisible ? 'none' : 'block';
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        // Service worker: caches the app shell only. Outbound platform links are never intercepted.
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', function () {
+            navigator.serviceWorker.register('sw.js').catch(function () {});
+          });
+        }
+        // One-tap install where the browser offers it (progressive enhancement;
+        // the written steps above stay visible either way).
+        var deferred = null;
+        var btn = document.getElementById('installBtn');
+        window.addEventListener('beforeinstallprompt', function (e) {
+          e.preventDefault();
+          deferred = e;
+          if (btn) btn.classList.add('show');
+        });
+        if (btn) {
+          btn.addEventListener('click', function () {
+            if (!deferred) return;
+            deferred.prompt();
+            deferred.userChoice.then(function () {
+              deferred = null;
+              btn.classList.remove('show');
+            });
+          });
+        }
+        window.addEventListener('appinstalled', function () {
+          if (btn) btn.classList.remove('show');
         });
       })();
     </script>
