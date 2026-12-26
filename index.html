@@ -223,26 +223,33 @@
       .b-discord{background:#5865F2}
       .b-google{background:#fff;border:1.5px solid var(--border);color:#4285F4}
 
-      /* ---------- Install app ---------- */
+      /* ---------- Install app (top of page) ---------- */
       .install{
-        background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
-        box-shadow:var(--shadow);padding:18px;margin-top:26px;
+        background:var(--surface);border:2px solid var(--gold);border-radius:var(--radius);
+        box-shadow:var(--shadow);padding:20px 18px;margin:18px 0 4px;text-align:center;
       }
-      .install h2{margin:0 0 4px;font-size:1.2rem;font-weight:800;color:var(--green)}
+      .install h2{margin:0 0 4px;font-size:1.3rem;font-weight:800;color:var(--green)}
       @media (prefers-color-scheme: dark){ .install h2{color:var(--gold)} }
-      .install p{margin:6px 0;font-size:.95rem}
-      .install .cols{display:grid;gap:14px;margin-top:8px}
-      @media (min-width:640px){ .install .cols{grid-template-columns:1fr 1fr} }
-      .install .col h3{margin:0 0 2px;font-size:1rem;color:var(--green)}
-      @media (prefers-color-scheme: dark){ .install .col h3{color:var(--gold)} }
-      .install ol{margin:6px 0 2px;padding-left:22px;font-size:.95rem}
-      .install li{margin:4px 0}
+      .install p{margin:6px 0;font-size:.98rem}
       #installBtn{
-        display:none;margin:8px 0 6px;padding:12px 24px;border:none;border-radius:999px;
-        background:var(--green);color:#fff;font-size:1rem;font-weight:700;cursor:pointer;min-height:2.75rem;
+        display:block;width:100%;max-width:520px;margin:12px auto 6px;
+        padding:16px 20px;border:none;border-radius:16px;
+        background:linear-gradient(160deg,var(--green-2) 0%,var(--green) 100%);
+        color:#fff;font-size:1.2rem;font-weight:800;letter-spacing:.01em;
+        cursor:pointer;min-height:3.5rem;box-shadow:0 6px 18px rgba(6,42,26,.25);
       }
       #installBtn:hover{background:var(--green-2)}
-      #installBtn.show{display:inline-block}
+      #installBtn:active{transform:translateY(1px)}
+      #installBtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+      #installBtn.done{background:var(--surface-2);color:var(--green);box-shadow:none;cursor:default}
+      @media (prefers-color-scheme: dark){ #installBtn.done{color:var(--gold)} }
+      .install-fallback{
+        font-size:.92rem;color:var(--muted);margin:10px auto 0;max-width:36em;
+        padding:8px 10px;border-radius:12px;
+      }
+      .install-fallback b{color:var(--ink)}
+      .install-fallback.flash{animation:ztzflash 1.2s ease}
+      @keyframes ztzflash{0%,100%{background:transparent}30%{background:var(--surface-2)}}
 
       /* ---------- Footer ---------- */
       footer{
@@ -268,6 +275,13 @@
     </header>
 
     <div class="wrap">
+      <section class="install" aria-labelledby="install-h">
+        <h2 id="install-h">Zero to Z App — phone par lagayein</h2>
+        <p>Ek button dabayein — Zero to Z ka icon seedha home screen par. Saare <b>22 platforms</b> ek tap me, koi app store nahi.</p>
+        <button id="installBtn" type="button">📲 Install App — Muft</button>
+        <p class="install-fallback" id="installSteps"><b>Android:</b> Chrome ke <b>&#8942;</b> menu se <b>Install app</b> dabayein &nbsp;•&nbsp; <b>iPhone:</b> Safari ke <b>Share</b> button se <b>Add to Home Screen</b> dabayein</p>
+      </section>
+
       <div class="how">
         <span class="ic" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9 11.2V5.5a1.8 1.8 0 0 1 3.6 0v4.2l3.9 1.6c.9.4 1.3 1.4.9 2.3l-1.9 4.6A3.4 3.4 0 0 1 12.3 20H10a3.4 3.4 0 0 1-2.7-1.4L4 14.2c-.5-.7-.4-1.7.3-2.2.6-.5 1.5-.4 2 .2l.7.8V7.4A1.6 1.6 0 0 1 10.6 7v4.2H9z"/></svg>
@@ -458,29 +472,6 @@
         </div>
       </section>
 
-      <section class="install" aria-labelledby="install-h">
-        <h2 id="install-h">Install the Zero to Z app</h2>
-        <p>Add Zero to Z Official to your home screen — one tap opens all 22 platforms. No app store needed, and it is completely free.</p>
-        <button id="installBtn" type="button">Install the app</button>
-        <div class="cols">
-          <div class="col">
-            <h3>Android (Chrome)</h3>
-            <ol>
-              <li>Tap the <b>&#8942;</b> menu at the top-right of the browser.</li>
-              <li>Tap <b>Install app</b> (or <b>Add to Home screen</b>).</li>
-              <li>Tap <b>Install</b> — the Zero to Z icon appears on your home screen.</li>
-            </ol>
-          </div>
-          <div class="col">
-            <h3>iPhone (Safari)</h3>
-            <ol>
-              <li>Tap the <b>Share</b> button in Safari.</li>
-              <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
-              <li>Tap <b>Add</b> — the Zero to Z icon appears on your home screen.</li>
-            </ol>
-          </div>
-        </div>
-      </section>
     </div>
 
     <footer>
@@ -520,28 +511,42 @@
             navigator.serviceWorker.register('sw.js').catch(function () {});
           });
         }
-        // One-tap install where the browser offers it (progressive enhancement;
-        // the written steps above stay visible either way).
+        // Big install button at the top of the page. Where the browser offers a
+        // native prompt (Android/Chrome), the FIRST tap fires it. Where it cannot
+        // (iPhone/Safari — Apple allows no prompt), the tap highlights the one-line
+        // fallback steps under the button instead.
         var deferred = null;
         var btn = document.getElementById('installBtn');
+        var steps = document.getElementById('installSteps');
+        function markDone() {
+          if (!btn) return;
+          btn.textContent = '✅ App install ho gaya — home screen par dekhein';
+          btn.classList.add('done');
+          btn.disabled = true;
+        }
+        if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) {
+          markDone(); // already running as the installed app
+        }
         window.addEventListener('beforeinstallprompt', function (e) {
           e.preventDefault();
-          deferred = e;
-          if (btn) btn.classList.add('show');
+          deferred = e; // captured — the button now works on first tap
         });
         if (btn) {
           btn.addEventListener('click', function () {
-            if (!deferred) return;
-            deferred.prompt();
-            deferred.userChoice.then(function () {
-              deferred = null;
-              btn.classList.remove('show');
-            });
+            if (deferred) {
+              deferred.prompt();
+              deferred.userChoice.then(function () { deferred = null; });
+              return;
+            }
+            if (steps) {
+              steps.classList.remove('flash');
+              void steps.offsetWidth; // restart the highlight animation
+              steps.classList.add('flash');
+              steps.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
           });
         }
-        window.addEventListener('appinstalled', function () {
-          if (btn) btn.classList.remove('show');
-        });
+        window.addEventListener('appinstalled', markDone);
       })();
     </script>
   </body>

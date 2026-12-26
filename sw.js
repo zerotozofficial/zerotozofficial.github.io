@@ -1,7 +1,7 @@
 /* Zero to Z Official — minimal service worker.
    Caches ONLY the app shell (same-origin) cache-first.
    Everything else — including every outbound platform link — goes to the network untouched. */
-var CACHE = 'ztz-shell-v1';
+var CACHE = 'ztz-shell-v2';
 var SHELL = [
   '/',
   '/index.html',
