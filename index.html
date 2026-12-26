@@ -251,6 +251,35 @@
       .install-fallback.flash{animation:ztzflash 1.2s ease}
       @keyframes ztzflash{0%,100%{background:transparent}30%{background:var(--surface-2)}}
 
+      /* ---------- Share the app (right after install) ---------- */
+      .share{
+        background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);
+        box-shadow:var(--shadow);padding:20px 18px;margin:14px 0 4px;text-align:center;
+      }
+      .share h2{margin:0 0 4px;font-size:1.2rem;font-weight:800;color:var(--green)}
+      @media (prefers-color-scheme: dark){ .share h2{color:var(--gold)} }
+      .share p{margin:6px 0;font-size:.98rem}
+      .share-wa{
+        display:block;width:100%;max-width:520px;margin:12px auto 6px;box-sizing:border-box;
+        padding:16px 20px;border-radius:16px;text-decoration:none;
+        background:#25D366;color:#052e16;font-size:1.15rem;font-weight:800;letter-spacing:.01em;
+        min-height:3.5rem;box-shadow:0 6px 18px rgba(18,140,70,.28);
+      }
+      .share-wa:hover{background:#1fb857}
+      .share-wa:active{transform:translateY(1px)}
+      .share-wa:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+      #shareBtn{
+        display:block;width:100%;max-width:520px;margin:8px auto 6px;
+        padding:13px 20px;border:2px solid var(--green);border-radius:16px;
+        background:var(--surface);color:var(--green);font-size:1.05rem;font-weight:700;
+        cursor:pointer;min-height:3.25rem;
+      }
+      @media (prefers-color-scheme: dark){ #shareBtn{color:var(--gold);border-color:var(--gold)} }
+      #shareBtn:hover{background:var(--surface-2)}
+      #shareBtn:active{transform:translateY(1px)}
+      #shareBtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+      .share-note{font-size:.92rem;color:var(--muted);margin:10px auto 0;max-width:36em}
+
       /* ---------- Footer ---------- */
       footer{
         margin-top:34px;background:var(--green);color:#E7F0E7;text-align:center;
@@ -280,6 +309,13 @@
         <p>Ek button dabayein — Zero to Z ka icon seedha home screen par. Saare <b>22 platforms</b> ek tap me, koi app store nahi.</p>
         <button id="installBtn" type="button">📲 Install App — Muft</button>
         <p class="install-fallback" id="installSteps"><b>Android:</b> Chrome ke <b>&#8942;</b> menu se <b>Install app</b> dabayein &nbsp;•&nbsp; <b>iPhone:</b> Safari ke <b>Share</b> button se <b>Add to Home Screen</b> dabayein</p>
+      </section>
+
+      <section class="share" aria-labelledby="share-h">
+        <h2 id="share-h">App achha laga? Apno ko bhi bhejein 💚</h2>
+        <a class="share-wa" href="https://wa.me/?text=Maine%20Zero%20to%20Z%20Official%20ka%20app%20lagaya%20hai%20%F0%9F%93%B2%20Roz%20kuch%20naya%20seekho%20%E2%80%94%20Car%20Hisaab%2C%20Comment%20Game%2C%20Sukoon%20aur%20saare%20platforms%20ek%20hi%20jagah%21%20Tum%20bhi%20bilkul%20muft%20me%20lagao%20%F0%9F%91%89%20https%3A//zerotozofficial.github.io/" target="_blank" rel="noopener noreferrer">💬 WhatsApp par Share karein</a>
+        <button id="shareBtn" type="button" hidden>🔗 Share karein</button>
+        <p class="share-note">Dosto aur parivaar ko bhejein — link dabate hi app lag jayega.</p>
       </section>
 
       <div class="how">
@@ -547,6 +583,21 @@
           });
         }
         window.addEventListener('appinstalled', markDone);
+        // General share button (in the share card under the install section):
+        // uses the phone's own share sheet where the browser supports
+        // navigator.share, and stays hidden where it does not. The WhatsApp
+        // button in the same card is a plain link and always works.
+        var shareBtn = document.getElementById('shareBtn');
+        if (shareBtn && navigator.share) {
+          shareBtn.hidden = false;
+          shareBtn.addEventListener('click', function () {
+            navigator.share({
+              title: 'Zero to Z Official',
+              text: 'Maine Zero to Z Official ka app lagaya hai 📲 Roz kuch naya seekho — Car Hisaab, Comment Game, Sukoon aur saare platforms ek hi jagah! Tum bhi bilkul muft me lagao 👉',
+              url: 'https://zerotozofficial.github.io/'
+            }).catch(function () {});
+          });
+        }
       })();
     </script>
   </body>
