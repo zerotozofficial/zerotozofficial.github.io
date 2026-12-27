@@ -251,6 +251,21 @@
       .b-discord{background:#5865F2}
       .b-google{background:#fff;border:1.5px solid var(--border);color:#4285F4}
 
+
+      /* ---------- Ek Tap micro-labels + Sukoon Live tile (v6) ---------- */
+      .ttap{font-size:.8rem;font-weight:700;color:var(--green);margin-top:5px}
+      @media (prefers-color-scheme: dark){ .ttap{color:var(--gold)} }
+      .tile.hero-tile{border:2px solid var(--gold)}
+      .dayhide{display:none !important}
+      .tile.sukoon{
+        grid-column:1/-1;flex-direction:row;justify-content:center;align-items:center;gap:14px;
+        min-height:0;padding:16px 14px;text-align:left;
+        background:linear-gradient(120deg,var(--green-2),var(--green));color:#fff;border:2px solid var(--gold);
+      }
+      .tile.sukoon .tname{color:#fff;font-size:1.1rem}
+      .tile.sukoon .ttap{color:#F3E3AC;margin-top:2px}
+      .tile.sukoon .badge{margin-bottom:0}
+
       /* ---------- Install app (top of page) ---------- */
       .install{
         background:var(--surface);border:2px solid var(--gold);border-radius:var(--radius);
@@ -334,7 +349,7 @@
     <div class="wrap">
       <section class="install" aria-labelledby="install-h">
         <h2 id="install-h">Zero to Z App — phone par lagayein</h2>
-        <p>Ek button dabayein — Zero to Z ka icon seedha home screen par. Saare <b>22 platforms</b> ek tap me, koi app store nahi.</p>
+        <p>Ek button dabayein — Zero to Z ka icon seedha home screen par. Saare platforms ek tap me, koi app store nahi.</p>
         <button id="installBtn" type="button">📲 Install App — Muft</button>
         <p class="install-fallback" id="installSteps"><b>Android:</b> Chrome ke <b>&#8942;</b> menu se <b>Install app</b> dabayein &nbsp;•&nbsp; <b>iPhone:</b> Safari ke <b>Share</b> button se <b>Add to Home Screen</b> dabayein</p>
       </section>
@@ -371,11 +386,24 @@
         </div>
 
         <div class="grid" id="grid-daily">
-          <a class="tile" href="https://www.youtube.com/@zerotozofficial" target="_blank" rel="noopener noreferrer" data-name="youtube video">
+          <a class="tile sukoon dayhide" id="sukoonTile" href="https://www.youtube.com/@zerotozofficial/live" target="_blank" rel="noopener noreferrer" data-name="sukoon live ravivaar sunday">
+            <span class="badge b-youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.9 4.8 12 4.8 12 4.8s-6.9 0-8.5.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.6.4 8.5.4 8.5.4s6.9 0 8.5-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-4.8zM9.8 15.3V8.7l6 3.3-6 3.3z"/></svg></span>
+            <span><span class="tname">🌙 Sukoon Live — Ravivaar raat 8 baje (Dubai)</span><br /><span class="ttap">Tap karo → seedha Live</span></span>
+          </a>
+          <a class="tile hero-tile" href="https://whatsapp.com/channel/0029VbAGoNN9mrGaZmqCDT0b" target="_blank" rel="noopener noreferrer" data-name="whatsapp channel">
+            <span class="badge b-whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.6-1.6a.5.5 0 0 0 0-.5c-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9a11.6 11.6 0 0 0 4.5 4.2c1.7.8 2.4.9 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.2z"/></svg></span>
+            <span class="tname">WhatsApp Channel</span>
+            <span class="thandle">Zero to Z Official</span>
+            <span class="tmeta"><span class="dot daily"></span> Daily <span class="open">• Kholein ↗</span></span>
+                      <span class="ttap">Sabse aasan — Tap karo → Follow dabao</span>
+          </a>
+
+          <a class="tile" href="https://www.youtube.com/@zerotozofficial?sub_confirmation=1" target="_blank" rel="noopener noreferrer" data-name="youtube video">
             <span class="badge b-youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.9 4.8 12 4.8 12 4.8s-6.9 0-8.5.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.6.4 8.5.4 8.5.4s6.9 0 8.5-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-4.8zM9.8 15.3V8.7l6 3.3-6 3.3z"/></svg></span>
             <span class="tname">YouTube</span>
             <span class="thandle">@zerotozofficial</span>
             <span class="tmeta"><span class="dot daily"></span> Daily <span class="open">• Kholein ↗</span></span>
+                      <span class="ttap">Tap karo → Subscribe dabao</span>
           </a>
 
           <a class="tile" href="https://www.instagram.com/zerotozofficial" target="_blank" rel="noopener noreferrer" data-name="instagram reels">
@@ -383,13 +411,7 @@
             <span class="tname">Instagram</span>
             <span class="thandle">@zerotozofficial</span>
             <span class="tmeta"><span class="dot daily"></span> Daily <span class="open">• Kholein ↗</span></span>
-          </a>
-
-          <a class="tile" href="https://www.tiktok.com/@zerotozindia" target="_blank" rel="noopener noreferrer" data-name="tiktok">
-            <span class="badge b-tiktok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.9 3.7 4.1 4v3.1c-1.6 0-3.1-.5-4.1-1.4v6.5c0 3.6-2.7 6-6 6a5.9 5.9 0 0 1-6-5.9c0-3.3 2.7-5.9 6-5.9.4 0 .8 0 1.1.1v3.2c-.3-.1-.7-.2-1.1-.2a2.7 2.7 0 0 0-2.7 2.7 2.7 2.7 0 0 0 2.7 2.7c1.6 0 2.8-1.2 2.8-3V3h3.2z"/></svg></span>
-            <span class="tname">TikTok</span>
-            <span class="thandle">@zerotozindia</span>
-            <span class="tmeta"><span class="dot daily"></span> Daily <span class="open">• Kholein ↗</span></span>
+                      <span class="ttap">Tap karo → Follow dabao</span>
           </a>
 
           <a class="tile" href="https://www.facebook.com/zerotzofficial" target="_blank" rel="noopener noreferrer" data-name="facebook">
@@ -397,27 +419,15 @@
             <span class="tname">Facebook</span>
             <span class="thandle">zerotzofficial</span>
             <span class="tmeta"><span class="dot daily"></span> Daily <span class="open">• Kholein ↗</span></span>
+                      <span class="ttap">Tap karo → Follow dabao</span>
           </a>
 
-          <a class="tile" href="https://x.com/zerotozofficial" target="_blank" rel="noopener noreferrer" data-name="x twitter">
-            <span class="badge b-x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.7 3H21l-7.3 8.3L22.2 21h-6.7l-5.2-6.3L4.4 21H1l7.8-8.9L1.5 3h6.9l4.7 5.7L17.7 3zm-1.2 16h1.9L6.4 4.9H4.4L16.5 19z"/></svg></span>
-            <span class="tname">X</span>
-            <span class="thandle">@zerotozofficial</span>
+          <a class="tile" href="https://www.tiktok.com/@zerotozindia" target="_blank" rel="noopener noreferrer" data-name="tiktok">
+            <span class="badge b-tiktok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.9 3.7 4.1 4v3.1c-1.6 0-3.1-.5-4.1-1.4v6.5c0 3.6-2.7 6-6 6a5.9 5.9 0 0 1-6-5.9c0-3.3 2.7-5.9 6-5.9.4 0 .8 0 1.1.1v3.2c-.3-.1-.7-.2-1.1-.2a2.7 2.7 0 0 0-2.7 2.7 2.7 2.7 0 0 0 2.7 2.7c1.6 0 2.8-1.2 2.8-3V3h3.2z"/></svg></span>
+            <span class="tname">TikTok</span>
+            <span class="thandle">@zerotozindia</span>
             <span class="tmeta"><span class="dot daily"></span> Daily <span class="open">• Kholein ↗</span></span>
-          </a>
-
-          <a class="tile" href="https://www.threads.com/@zerotozofficial" target="_blank" rel="noopener noreferrer" data-name="threads">
-            <span class="badge b-threads"><span class="letter sans" aria-hidden="true">@</span></span>
-            <span class="tname">Threads</span>
-            <span class="thandle">@zerotozofficial</span>
-            <span class="tmeta"><span class="dot daily"></span> Daily <span class="open">• Kholein ↗</span></span>
-          </a>
-
-          <a class="tile" href="https://www.pinterest.com/zerotozofficial" target="_blank" rel="noopener noreferrer" data-name="pinterest">
-            <span class="badge b-pinterest"><span class="letter" aria-hidden="true">P</span></span>
-            <span class="tname">Pinterest</span>
-            <span class="thandle">@zerotozofficial</span>
-            <span class="tmeta"><span class="dot daily"></span> Daily <span class="open">• Kholein ↗</span></span>
+                      <span class="ttap">Tap karo → Follow dabao</span>
           </a>
 
           <a class="tile" href="https://t.me/zerotozofficial" target="_blank" rel="noopener noreferrer" data-name="telegram">
@@ -425,6 +435,31 @@
             <span class="tname">Telegram</span>
             <span class="thandle">@zerotozofficial</span>
             <span class="tmeta"><span class="dot daily"></span> Daily <span class="open">• Kholein ↗</span></span>
+                      <span class="ttap">Tap karo → Join dabao</span>
+          </a>
+
+          <a class="tile" href="https://x.com/intent/follow?screen_name=zerotozofficial" target="_blank" rel="noopener noreferrer" data-name="x twitter">
+            <span class="badge b-x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.7 3H21l-7.3 8.3L22.2 21h-6.7l-5.2-6.3L4.4 21H1l7.8-8.9L1.5 3h6.9l4.7 5.7L17.7 3zm-1.2 16h1.9L6.4 4.9H4.4L16.5 19z"/></svg></span>
+            <span class="tname">X</span>
+            <span class="thandle">@zerotozofficial</span>
+            <span class="tmeta"><span class="dot daily"></span> Daily <span class="open">• Kholein ↗</span></span>
+                      <span class="ttap">Tap karo → Follow dabao</span>
+          </a>
+
+          <a class="tile" href="https://www.threads.com/@zerotozofficial" target="_blank" rel="noopener noreferrer" data-name="threads">
+            <span class="badge b-threads"><span class="letter sans" aria-hidden="true">@</span></span>
+            <span class="tname">Threads</span>
+            <span class="thandle">@zerotozofficial</span>
+            <span class="tmeta"><span class="dot daily"></span> Daily <span class="open">• Kholein ↗</span></span>
+                      <span class="ttap">Tap karo → Follow dabao</span>
+          </a>
+
+          <a class="tile" href="https://www.pinterest.com/zerotozofficial" target="_blank" rel="noopener noreferrer" data-name="pinterest">
+            <span class="badge b-pinterest"><span class="letter" aria-hidden="true">P</span></span>
+            <span class="tname">Pinterest</span>
+            <span class="thandle">@zerotozofficial</span>
+            <span class="tmeta"><span class="dot daily"></span> Daily <span class="open">• Kholein ↗</span></span>
+                      <span class="ttap">Tap karo → Pin Save karo</span>
           </a>
 
           <a class="tile" href="https://www.snapchat.com/add/zerotozofficial" target="_blank" rel="noopener noreferrer" data-name="snapchat">
@@ -432,13 +467,7 @@
             <span class="tname">Snapchat</span>
             <span class="thandle">@zerotozofficial</span>
             <span class="tmeta"><span class="dot daily"></span> Daily <span class="open">• Kholein ↗</span></span>
-          </a>
-
-          <a class="tile" href="https://whatsapp.com/channel/0029VbAGoNN9mrGaZmqCDT0b" target="_blank" rel="noopener noreferrer" data-name="whatsapp channel">
-            <span class="badge b-whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.6-1.6a.5.5 0 0 0 0-.5c-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9a11.6 11.6 0 0 0 4.5 4.2c1.7.8 2.4.9 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.2z"/></svg></span>
-            <span class="tname">WhatsApp Channel</span>
-            <span class="thandle">Zero to Z Official</span>
-            <span class="tmeta"><span class="dot daily"></span> Daily <span class="open">• Kholein ↗</span></span>
+                      <span class="ttap">Tap karo → Add dabao</span>
           </a>
         </div>
       </section>
@@ -520,12 +549,6 @@
             <span class="tmeta"><span class="dot ready"></span> Presence <span class="open">• Kholein ↗</span></span>
           </a>
 
-          <div class="tile static" data-name="discord">
-            <span class="badge b-discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 5.1A15.6 15.6 0 0 1 9.4 4l.5 1a13.4 13.4 0 0 0-3.4 1.1A12.6 12.6 0 0 1 12 5.4c1.9 0 3.7.2 5.5.7A13.4 13.4 0 0 0 14.1 5l.5-1a15.6 15.6 0 0 1 4.2 1.1c2.4 3.7 3.1 7.3 2.9 10.8a15.8 15.8 0 0 1-4.7 2.3l-.9-1.5c.8-.3 1.5-.7 2.1-1.1a11.5 11.5 0 0 1-6.2 1.7 11.5 11.5 0 0 1-6.2-1.7c.6.4 1.3.8 2.1 1.1l-.9 1.5a15.8 15.8 0 0 1-4.7-2.3c-.3-4.1.8-7.7 2.9-10.8zM8.7 15.3c1 0 1.9-.9 1.9-2s-.8-2-1.9-2-1.9.9-1.9 2 .9 2 1.9 2zm6.6 0c1 0 1.9-.9 1.9-2s-.8-2-1.9-2-1.9.9-1.9 2 .9 2 1.9 2z"/></svg></span>
-            <span class="tname">Discord</span>
-            <span class="thandle">@zerotozofficial</span>
-            <span class="tnote">Discord app me <b>@zerotozofficial</b> search karke judein</span>
-          </div>
 
           <div class="tile static" data-name="google search maps business">
             <span class="badge b-google"><span class="letter sans" aria-hidden="true">G</span></span>
@@ -541,7 +564,7 @@
     <footer>
       <div class="fbrand">A Lado-Kanha Group Global brand</div>
       <a class="mail" href="mailto:zerotozofficial@gmail.com">zerotozofficial@gmail.com</a>
-      <div class="fnote">Link wale tiles naye tab me khulte hain — icon dabayein, seedha platform par pahunchein. Discord aur Google ke liye tile par diya gaya search tareeka use karein.</div>
+      <div class="fnote">Link wale tiles naye tab me khulte hain — icon dabayein, seedha platform par pahunchein. Google ke liye tile par diya gaya search tareeka use karein.</div>
     </footer>
 
     <script>
@@ -625,6 +648,15 @@
               url: 'https://zerotozofficial.github.io/'
             }).catch(function () {});
           });
+        }
+      })();
+    </script>
+    <script>
+      (function () {
+        // Sukoon Live tile: sirf Ravivaar (Sunday) ko dikhta hai — permanent /live link.
+        if (new Date().getDay() === 0) {
+          var st = document.getElementById('sukoonTile');
+          if (st) st.classList.remove('dayhide');
         }
       })();
     </script>
