@@ -148,6 +148,7 @@
       .hero h1{margin:0;font-size:clamp(1.7rem,6vw,2.6rem);font-weight:800;letter-spacing:.01em}
       .hero h1 .z{color:var(--gold)}
       .hero .tagline{margin:6px 0 0;font-size:clamp(.95rem,3.4vw,1.1rem);color:#F3E3AC;font-weight:600;letter-spacing:.04em}
+      .hero .welcome{margin:8px 0 0;font-size:clamp(.92rem,3.2vw,1.05rem);color:#FFFFFF;font-weight:600}
       .hero .sub{margin:12px auto 0;max-width:34em;font-size:clamp(.95rem,3.6vw,1.05rem);color:#E7F0E7}
       .hero .count{
         display:inline-block;margin-top:16px;padding:7px 16px;border-radius:999px;
@@ -343,6 +344,7 @@
       <img class="mark" src="logo-profile-hd-1024.png" alt="Zero to Z Official logo" />
       <h1>Zero to <span class="z">Z</span> Official</h1>
       <p class="tagline">Learn Something New Every Day</p>
+      <p class="welcome">🙏 Zero to Z Official ki Lado-Kanha Family me aapka dil se swagat hai</p>
       <p class="sub">Har platform par humse judein — apna pasandeeda icon dabayein</p>
       <span class="count"><b>25 platforms</b> • 10 roz ke (daily) • baaki weekly / presence</span>
     </header>
@@ -610,10 +612,9 @@
 
     <footer>
       <img src="z-yatra-still.png" alt="Zero se Z tak — har jagah, har dil tak" style="width:120px;height:120px;border-radius:14px;margin-bottom:8px">
-      <div class="fbrand">A Lado-Kanha Group Global brand</div>
+      <div class="fbrand">© 2026 Lado-Kanha Group Global · Zero to Z Official — All Rights Reserved</div>
       <a class="mail" href="mailto:zerotozofficial@gmail.com">zerotozofficial@gmail.com</a>
       <div class="fnote">Link wale tiles naye tab me khulte hain — icon dabayein, seedha platform par pahunchein. Google ke liye tile par diya gaya search tareeka use karein.</div>
-      <div class="fnote">© 2026 Lado-Kanha Group Global · Zero to Z Official — All Rights Reserved</div>
     </footer>
 
     <script>
@@ -708,6 +709,12 @@
           if (st) st.classList.remove('dayhide');
         }
       })();
+    </script>
+    <script>
+      /* Anonymous open counter — counts page opens only. No cookies, no personal data, nothing shown on the page. Fire-and-forget: can never break the page. */
+      try {
+        fetch('https://abacus.jasoncameron.dev/hit/zerotozofficial/hub-opens', { mode: 'no-cors' }).catch(function () {});
+      } catch (e) {}
     </script>
   </body>
 </html>
