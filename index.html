@@ -133,28 +133,28 @@
 
       /* ---------- Header ---------- */
       header.hero{
-        background:linear-gradient(160deg,var(--green-2) 0%,var(--green) 45%,var(--green-deep) 100%);
+        background:#0A3D26;
         color:#fff;text-align:center;
-        padding:34px 18px 30px;
-        border-bottom:4px solid var(--gold);
+        padding:76px 26px 64px;
+        border-bottom:none;
       }
       .hero .mark{
-        display:inline-block;
-        width:136px;height:136px;
+        display:block;
+        width:196px;height:196px;
         object-fit:contain;background:transparent;
-        margin-bottom:12px;
+        margin:0 auto;
       }
-      .hero h1{margin:0;font-size:clamp(1.7rem,6vw,2.6rem);font-weight:800;letter-spacing:.01em}
-      .hero h1 .z{color:var(--gold)}
-      .hero .tagline{margin:6px 0 0;font-size:clamp(.95rem,3.4vw,1.1rem);color:#F3E3AC;font-weight:600;letter-spacing:.04em}
-      .hero .welcome{margin:8px 0 0;font-size:clamp(.92rem,3.2vw,1.05rem);color:#FFFFFF;font-weight:600}.hero .prastuti{margin:4px 0 0;font-size:clamp(.78rem,2.8vw,.9rem);color:#E9C767;font-weight:500;letter-spacing:.02em}
-      .hero .sub{margin:12px auto 0;max-width:34em;font-size:clamp(.95rem,3.6vw,1.05rem);color:#E7F0E7}
-      .hero .count{
-        display:inline-block;margin-top:16px;padding:7px 16px;border-radius:999px;
-        background:rgba(255,255,255,.10);border:1px solid rgba(212,175,55,.55);
-        font-size:.88rem;font-weight:600;color:#fff;
+      .hero h1{margin:34px 0 0;font-size:1.78rem;font-weight:800;letter-spacing:.015em;color:#FFFFFF}
+      /* hero gold: prastuti line only */
+      .hero .tagline{margin:13px 0 0;font-size:.98rem;font-weight:600;letter-spacing:.22em;color:#EDF3EC}
+      .hero .welcome{margin:20px auto 0;max-width:21em;font-size:1rem;font-weight:600;line-height:1.5;color:#FFFFFF}.hero .prastuti{margin:12px 0 0;font-size:.9rem;color:#E9C767;font-weight:500;letter-spacing:.02em}
+      .hero .sub{margin:24px auto 0;max-width:22em;font-size:.95rem;line-height:1.5;color:rgba(255,255,255,.72)}
+      .count-note{margin:20px auto 0;text-align:center;font-size:.82rem;font-weight:500;color:#5B6E61;letter-spacing:.02em
+        /* SAANS: pill removed */
+        /* SAANS: pill removed */
+        /* SAANS: pill removed */
       }
-      .hero .count b{color:var(--gold)}
+      /* SAANS: pill removed */
 
       /* ---------- How it works strip ---------- */
       .how{
@@ -331,7 +331,7 @@
         border-top:4px solid var(--gold);
       }
       footer .fbrand{font-weight:700}
-      footer a.mail{color:var(--gold);font-weight:700;text-decoration:none;padding:8px 4px;display:inline-block;min-height:2.25rem}
+      footer a.mail{color:var(--gold);font-weight:700;text-decoration:none;padding:8px 4px;display:block;min-height:2.25rem}
       footer a.mail:hover{text-decoration:underline}
       footer .fnote{font-size:.84rem;color:#BFD3C2;margin-top:2px}
       .hidden{display:none !important}
@@ -341,12 +341,12 @@
 
     <header class="hero">
       <img class="mark" src="logo-hero-round.png" alt="Zero to Z Official logo" />
-      <h1>Zero to <span class="z">Z</span> Official</h1>
+      <h1>Zero to Z Official</h1>
       <p class="tagline">Learn Something New Every Day</p>
       <p class="welcome">🙏 Zero to Z Official ki Lado-Kanha Family me aapka dil se swagat hai</p><p class="prastuti">— Lado-Kanha Group Global ki prastuti —</p>
       <p class="sub">Har platform par humse judein — apna pasandeeda icon dabayein</p>
-      <span class="count"><b>25 platforms</b> • 10 roz ke (daily) • baaki weekly / presence</span>
-    </header>
+      <!-- SAANS: count moved below hero -->
+    </header><p class="count-note">25 platforms • 10 roz ke (daily) • baaki weekly / presence</p>
 
     <div class="wrap">
       <section class="install" aria-labelledby="install-h">
