@@ -336,6 +336,15 @@
       footer .fnote{font-size:.84rem;color:#BFD3C2;margin-top:2px}
       .hidden{display:none !important}
     </style>
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <script>
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async function(OneSignal) {
+          await OneSignal.init({
+                  appId: "813d80f4-fd42-4c96-9125-5b6508d90c7b",
+          });
+    });
+  </script>
   </head>
   <body>
 
