@@ -1,7 +1,7 @@
 /* Zero to Z Official — minimal service worker.
    Caches ONLY the app shell (same-origin) cache-first.
    Everything else — including every outbound platform link — goes to the network untouched. */
-var CACHE = 'ztz-shell-v20';
+var CACHE = 'ztz-shell-v21';
 var SHELL = [
   '/',
   '/index.html',
@@ -12,7 +12,7 @@ var SHELL = [
   '/icon-maskable-512.png',
   '/apple-touch-icon.png',
   '/z-yatra-still.png',
-  '/signature-logo-240.png'
+  '/signature-logo-240.png', '/audio/suprabhat-0-sunday.mp3', '/audio/suprabhat-1-monday.mp3', '/audio/suprabhat-2-tuesday.mp3', '/audio/suprabhat-3-wednesday.mp3', '/audio/suprabhat-4-thursday.mp3', '/audio/suprabhat-5-friday.mp3', '/audio/suprabhat-6-saturday.mp3'
 ];
 
 self.addEventListener('install', function (event) {
