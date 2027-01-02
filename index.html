@@ -358,7 +358,100 @@
     </header><p class="count-note">25 platforms • 10 roz ke (daily) • baaki weekly / presence</p>
 
     <div class="wrap">
-      <section class="install" aria-labelledby="install-h">
+      <!-- ============================================================
+  AAJ KA SUPRABHAT — inbuilt card (Zero to Z Official)
+  Self-contained block: paste into live index.html as the FIRST child
+  of <div class="wrap">, i.e. directly under the hero, immediately
+  BEFORE <section class="install" ...>. Nothing else changes.
+  Fully offline: the 7 weekday entries are embedded in the script
+  below (no fetch, no network, no permission, no settings).
+  Colours match the live Saans hero: deep green #0A3D26 / #0A2E1F,
+  gold #E9C767. All class names are prefixed sb- so nothing clashes.
+============================================================ -->
+<style>
+  .sb-card{
+    background:linear-gradient(160deg,#0A3D26 0%,#0A2E1F 100%);
+    border:2px solid #E9C767;border-radius:20px;
+    box-shadow:0 1px 2px rgba(6,42,26,.06),0 8px 24px rgba(6,42,26,.12);
+    padding:20px 18px;margin:18px 0 4px;text-align:center;color:#fff;
+  }
+  .sb-title{margin:0;font-size:1.25rem;font-weight:800;color:#E9C767;letter-spacing:.01em}
+  .sb-day{margin:4px 0 0;font-size:.9rem;font-weight:600;color:#F3E3AC}
+  .sb-greet{margin:12px auto 0;max-width:34em;font-size:clamp(1.05rem,4vw,1.25rem);font-weight:700;line-height:1.55}
+  .sb-seekh{
+    margin:14px auto 0;max-width:34em;padding:12px 14px;
+    background:rgba(255,255,255,.09);border:1px solid rgba(233,199,103,.45);border-radius:14px;
+    font-size:1rem;line-height:1.55;
+  }
+  .sb-seekh b{color:#E9C767}
+  .sb-en{margin:12px auto 0;max-width:34em;font-size:.88rem;color:#C9DCC9;line-height:1.45}
+  .sb-btn{
+    display:block;width:100%;max-width:520px;margin:16px auto 4px;
+    padding:14px 20px;border:none;border-radius:16px;cursor:pointer;
+    background:#E9C767;color:#0A2E1F;font-size:1.1rem;font-weight:800;letter-spacing:.01em;
+    min-height:3.25rem;box-shadow:0 6px 18px rgba(6,42,26,.25);
+  }
+  .sb-btn:active{transform:translateY(1px)}
+  .sb-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .sb-sign{margin:12px 0 0;font-size:.85rem;font-weight:600;color:#F3E3AC}
+</style>
+<section class="sb-card" aria-labelledby="sb-h">
+  <h2 class="sb-title" id="sb-h">🌅 Aaj Ka Suprabhat</h2>
+  <p class="sb-day" id="sbDay">आज</p>
+  <p class="sb-greet" id="sbGreet">🌅 सुप्रभात! आपका दिन मंगलमय हो!</p>
+  <p class="sb-seekh"><b>📚 दिन की सीख:</b> <span id="sbSeekh"></span></p>
+  <p class="sb-en" id="sbEn" lang="en"></p>
+  <button class="sb-btn" id="sbSpeak" type="button">🔊 सुनें — Suprabhat bolkar sunayein</button>
+  <p class="sb-sign">— Zero to Z Official · Lado-Kanha Group Global</p>
+</section>
+<script>
+  (function () {
+    var SB = [
+      { d: "रविवार", de: "Sunday", g: "🌅 सुप्रभात! आज रविवार है — धीरे से उठें, गहरी साँस लें और दिल से मुस्कुराएँ। आपका दिन मंगलमय हो!", s: "आराम भी काम का हिस्सा है — जो आज ठहरेगा, वही कल पूरी ताक़त से दौड़ सकेगा।", e: "Good morning! It's Sunday — rise slowly, breathe deep, and smile from the heart. Have a blessed day!" },
+      { d: "सोमवार", de: "Monday", g: "🌅 सुप्रभात! सोमवार की नई सुबह, नई शुरुआत का तोहफ़ा लेकर आई है। आपका दिन मंगलमय हो!", s: "हफ़्ते की जीत पहले दिन से शुरू होती है — आज एक छोटा-सा पक्का कदम उठाएँ।", e: "Good morning! Monday brings the gift of a fresh start — take one small, sure step today." },
+      { d: "मंगलवार", de: "Tuesday", g: "🌅 सुप्रभात! मंगलवार की सुबह मंगल ही मंगल लाए — मन शांत रखें, कदम पक्के रखें। आपका दिन मंगलमय हो!", s: "जल्दी का काम अक्सर दो बार करना पड़ता है — शांति से किया काम एक बार में हो जाता है।", e: "Good morning! May this Tuesday keep your mind calm and your steps steady." },
+      { d: "बुधवार", de: "Wednesday", g: "🌅 सुप्रभात! बुधवार — हफ़्ते का बीच — बुद्धि और संतुलन का दिन है। आपका दिन मंगलमय हो!", s: "सीखना उम्र नहीं देखता — आज एक नई छोटी-सी बात सीख लें, यही असली कमाई है।", e: "Good morning! Wednesday is the week's balance point — learn one small new thing today." },
+      { d: "गुरुवार", de: "Thursday", g: "🌅 सुप्रभात! गुरुवार की सुबह कृतज्ञता से शुरू करें — जो मिला है, उसकी कदर करें। आपका दिन मंगलमय हो!", s: "धन्यवाद कहना सबसे सस्ता और सबसे कीमती तोहफ़ा है — आज किसी एक को दिल से धन्यवाद दें।", e: "Good morning! Begin this Thursday with gratitude — thank someone from the heart today." },
+      { d: "शुक्रवार", de: "Friday", g: "🌅 सुप्रभात! शुक्रवार की सुबह मीठी उम्मीद लेकर आई है — मेहनत का फल पास है। आपका दिन मंगलमय हो!", s: "जो काम प्रेम से किया जाए, वह बोझ नहीं लगता — आज अपने काम में दिल लगाएँ।", e: "Good morning! Friday carries sweet hope — the fruit of your week's effort is near." },
+      { d: "शनिवार", de: "Saturday", g: "🌅 सुप्रभात! शनिवार — परिवार और अपनों के साथ का दिन है। आपका दिन मंगलमय हो!", s: "सबसे बड़ी दौलत वह वक़्त है जो अपनों के साथ बीते — आज फ़ोन रखकर परिवार से बातें करें।", e: "Good morning! Saturday is for family — put the phone aside and be with your own people." }
+    ];
+    var today = SB[new Date().getDay()] || SB[0];
+    document.getElementById('sbDay').textContent = 'आज · ' + today.d + ' · ' + today.de;
+    document.getElementById('sbGreet').textContent = today.g;
+    document.getElementById('sbSeekh').textContent = today.s;
+    document.getElementById('sbEn').textContent = today.e;
+    var btn = document.getElementById('sbSpeak');
+    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+      btn.style.display = 'none';
+      return;
+    }
+    function hindiVoice() {
+      var vs = window.speechSynthesis.getVoices() || [];
+      for (var i = 0; i < vs.length; i++) {
+        if ((vs[i].lang || '').toLowerCase().indexOf('hi') === 0) return vs[i];
+      }
+      return null;
+    }
+    if (window.speechSynthesis.getVoices().length === 0 && 'onvoiceschanged' in window.speechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = function () {};
+    }
+    btn.addEventListener('click', function () {
+      var ss = window.speechSynthesis;
+      if (ss.speaking) { ss.cancel(); btn.textContent = '🔊 सुनें — Suprabhat bolkar sunayein'; return; }
+      var text = today.g.replace('🌅', '') + ' दिन की सीख: ' + today.s + ' Zero to Z Official, Lado-Kanha Group Global.';
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'hi-IN';
+      var v = hindiVoice();
+      if (v) u.voice = v;
+      u.rate = 0.95;
+      u.onend = u.onerror = function () { btn.textContent = '🔊 सुनें — Suprabhat bolkar sunayein'; };
+      btn.textContent = '⏹️ रोकें';
+      ss.speak(u);
+    });
+  })();
+</script>
+<!-- ============ AAJ KA SUPRABHAT block ends ============ -->
+<section class="install" aria-labelledby="install-h">
         <h2 id="install-h">Zero to Z App — phone par lagayein</h2>
         <p>Ek button dabayein — Zero to Z ka icon seedha home screen par. Saare platforms ek tap me, koi app store nahi.</p>
         <button id="installBtn" type="button">📲 Install App — Muft</button>
