@@ -431,40 +431,7 @@
     var tkey = now.getMonth() + '-' + now.getDate();
     var ty = TYOHAR[tkey] || (now.getDay() === 0 ? '🧘 आज रविवार है — रात 9:30 बजे (भारत समय) Sukoon Live, ज़रूर जुड़ें।' : '✨ आज कोई बड़ा त्योहार नहीं — आज का दिन ही ख़ास है।');
     document.getElementById('sbTyohar').textContent = ty;
-    var btn = document.getElementById('sbSpeak');
-    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
-      btn.style.display = 'none';
-      return;
-    }
-        function hindiVoice() {
-      var vs = window.speechSynthesis.getVoices() || [];
-      var hi = [];
-      for (var i = 0; i < vs.length; i++) {
-        if ((vs[i].lang || '').toLowerCase().indexOf('hi') === 0) hi.push(vs[i]);
-      }
-      for (var j = 0; j < hi.length; j++) {
-        if ((hi[j].name || '').toLowerCase().indexOf('female') >= 0) return hi[j];
-      }
-      return hi[0] || null;
-    }
-    if (window.speechSynthesis.getVoices().length === 0 && 'onvoiceschanged' in window.speechSynthesis) {
-      window.speechSynthesis.onvoiceschanged = function () {};
-    }
-    btn.addEventListener('click', function () {
-      var ss = window.speechSynthesis;
-      if (ss.speaking) { ss.cancel(); btn.textContent = '🔊 सुनें — Suprabhat bolkar sunayein'; return; }
-      var text = today.g.replace('🌅', '') + ' ' + ty + ' दिन की सीख: ' + today.s + ' ज़ीरो टू ज़ेड ऑफिशियल, लाडो-कान्हा ग्रुप ग्लोबल।';
-      var u = new SpeechSynthesisUtterance(text);
-      u.lang = 'hi-IN';
-      var v = hindiVoice();
-      if (v) u.voice = v;
-      u.rate = 0.85;
-      u.pitch = 1.1;
-      u.onend = u.onerror = function () { btn.textContent = '🔊 सुनें — Suprabhat bolkar sunayein'; };
-      btn.textContent = '⏹️ रोकें';
-      ss.speak(u);
-    });
-  })();
+    var btn = document.getElementById('sbSpeak'); if (!('Audio' in window)) { btn.style.display = 'none'; return; } var FILES = ['audio/suprabhat-0-sunday.mp3','audio/suprabhat-1-monday.mp3','audio/suprabhat-2-tuesday.mp3','audio/suprabhat-3-wednesday.mp3','audio/suprabhat-4-thursday.mp3','audio/suprabhat-5-friday.mp3','audio/suprabhat-6-saturday.mp3']; var player = new Audio(); player.preload = 'none'; function resetLabel() { btn.textContent = '🔊 सुनें — Suprabhat bolkar sunayein'; } player.addEventListener('ended', resetLabel); player.addEventListener('error', resetLabel); btn.addEventListener('click', function() {   if (!player.paused) { player.pause(); player.currentTime = 0; resetLabel(); return; }   player.src = FILES[new Date().getDay()];   player.play();   btn.textContent = '⏹️ रोकें'; }); })();
 </script>
 <!-- ============ AAJ KA SUPRABHAT block ends ============ -->
 <section class="install" aria-labelledby="install-h">
@@ -729,7 +696,7 @@
     </div>
 
     <footer>
-      <img src="z-yatra-still.png" alt="Zero se Z tak — har jagah, har dil tak" style="width:120px;height:120px;border-radius:14px;margin-bottom:8px">
+      <img src="z-yatra-still.png" alt="Zero se Z tak — har jagah, har dil tak" style="width:120px;height:120px;border-radius:14px;margin-bottom:8px" loading="lazy">
       <div class="fbrand">© 2027 Lado-Kanha Group Global · Zero to Z Official — All Rights Reserved</div>
       <a class="mail" href="mailto:zerotozofficial@gmail.com">zerotozofficial@gmail.com</a>
       <div class="fnote">Link wale tiles naye tab me khulte hain — icon dabayein, seedha platform par pahunchein. Google ke liye tile par diya gaya search tareeka use karein.</div>
